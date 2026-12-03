@@ -1,0 +1,343 @@
+/* ===== Team KHR — shared styles ===== */
+/* Please note that some of the styles were adapted from online examples using Claude AI */
+:root {
+  --ink: #1a1a1a;
+  --paper: #f7f4ec;
+  --paper-card: #ffffff;
+  --blue: #1851a0;
+  --yellow: #fbd415;
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  line-height: 1.1;
+  margin: 0 0 0.5em 0;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--blue); }
+
+p { margin: 0 0 1em 0; }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Nav ---- */
+.site-nav {
+  border-bottom: var(--border);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.logo .mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: var(--border);
+  background: var(--yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  border: var(--border);
+  border-radius: 6px;
+  background: var(--paper-card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+
+/* Current page is highlighted by default... */
+.nav-links a.active {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ...but while hovering another link, only the hovered link is highlighted */
+.nav-links:has(a:hover) a.active:not(:hover) {
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+.nav-links a:hover {
+  transform: translate(-2px, -2px);
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding: 64px 0 56px;
+}
+
+.hero .grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  color: var(--blue);
+}
+
+.tag {
+  display: inline-block;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-art {
+  border: var(--border);
+  background: var(--yellow);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-block;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 12px 22px;
+  border: var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  background: var(--paper-card);
+  color: var(--ink);
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover { transform: translate(-2px, -2px); background: var(--blue); color: #fff; }
+
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-secondary { background: var(--paper-card); color: var(--ink); }
+
+.btn-row { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+
+/* ---- Sections ---- */
+section {
+  padding: 48px 0;
+  border-top: var(--border);
+}
+
+section.no-border { border-top: none; }
+
+.section-label {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+/* ---- Cards / grids ---- */
+.card {
+  background: var(--paper-card);
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+@media (max-width: 760px) {
+  .hero .grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ---- Steps list ---- */
+.step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 2px dashed var(--ink);
+}
+
+.step:last-child { border-bottom: none; }
+
+.step-num {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 1.8rem;
+  color: var(--blue);
+}
+
+.step h4 { margin-bottom: 4px; }
+
+/* ---- Parts list ---- */
+.parts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+
+.parts-list li {
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper-card);
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .parts-list { grid-template-columns: 1fr; }
+}
+
+/* ---- Cheat sheet ---- */
+.cheatsheet {
+  background: var(--ink);
+  color: var(--paper);
+  border: var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.cheatsheet h2 { color: var(--yellow); }
+.cheatsheet ol { padding-left: 1.2em; }
+.cheatsheet li { margin-bottom: 10px; }
+
+/* ---- Callout / note ---- */
+.callout {
+  border: var(--border);
+  background: var(--yellow);
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+.callout.blue { background: #dce9fb; }
+
+/* ---- Discussion / reflection ---- */
+.question-card {
+  border: var(--border);
+  background: var(--paper-card);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.question-card .q-num {
+  display: inline-block;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  text-align: center;
+  line-height: 28px;
+  margin-right: 10px;
+}
+
+/* ---- Footer ---- */
+footer {
+  border-top: var(--border);
+  padding: 28px 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---- Anchor nav (on-page jump links) ---- */
+.jumpnav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.jumpnav a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-card);
+}
+
+.jumpnav a:hover { background: var(--yellow); }
+
+
+
+/* ---- Step graphics ---- */
+.step-img {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto 20px;
+}
