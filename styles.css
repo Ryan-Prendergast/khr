@@ -224,10 +224,45 @@ section.no-border { border-top: none; }
 
 .step:last-child { border-bottom: none; }
 
+.step-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 .step-num {
   font-family: "Archivo Black", sans-serif;
   font-size: 1.8rem;
+  line-height: 1;
   color: var(--blue);
+}
+
+.step-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.step-ico svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Inline Tabler icon sprite */
+.tabler-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .step h4 { margin-bottom: 4px; }
