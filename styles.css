@@ -25,12 +25,15 @@ html, body {
 }
 
 h1, h2, h3, h4 {
-  font-family: "Dynapuff", system-ui;
-  font-optical-sizing: auto;
-  font-variation-settings: "wdth" 100;
   line-height: 1.1;
   margin: 0 0 0.5em 0;
   letter-spacing: -0.01em;
+}
+
+h1, h2, h3, .step-num {
+  font-family: "Dynapuff", system-ui;
+  font-optical-sizing: auto;
+  font-variation-settings: "wdth" 100;
 }
 
 a { color: var(--blue); }
@@ -229,7 +232,6 @@ section.no-border { border-top: none; }
 .step:last-child { border-bottom: none; }
 
 .step-num {
-  font-family: "Archivo Black", sans-serif;
   font-size: 1.8rem;
   color: var(--blue);
 }
