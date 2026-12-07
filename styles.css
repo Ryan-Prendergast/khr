@@ -75,7 +75,7 @@ p { margin: 0 0 1em 0; }
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Archivo Black", sans-serif;
+  font-family: "Dynapuff", system-ui;
   font-size: 1.4rem;
   text-decoration: none;
   color: var(--ink);
@@ -135,6 +135,12 @@ p { margin: 0 0 1em 0; }
 /* ---- Hero ---- */
 .hero {
   padding: 64px 0 56px;
+}
+
+.hero.hero-tight { padding-bottom: 20px; }
+
+.hero h1.page-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
 .hero .grid {
@@ -315,6 +321,15 @@ section.no-border { border-top: none; }
   border-radius: 10px;
   padding: 18px 22px;
   box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+.todo-flag {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  background: var(--paper-card);
   font-weight: 600;
 }
 
